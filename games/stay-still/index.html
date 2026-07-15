@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#050914" />
+  <meta name="description" content="30초 동안 버튼을 누르지 않으면 이기는 하차니아의 짧은 웹게임" />
+  <title>가만히 있으면 이기는 게임 | HACHANIA</title>
+  <link rel="stylesheet" href="./style.css" />
+  <script src="./game.js" defer></script>
+</head>
+<body>
+  <div class="space" aria-hidden="true">
+    <span class="nebula nebula-a"></span>
+    <span class="nebula nebula-b"></span>
+    <span class="star s1"></span><span class="star s2"></span><span class="star s3"></span>
+    <span class="star s4"></span><span class="star s5"></span><span class="star s6"></span>
+    <span class="star s7"></span><span class="star s8"></span><span class="star s9"></span>
+    <span class="star s10"></span><span class="star s11"></span><span class="star s12"></span>
+  </div>
+
+  <main class="game-shell" id="gameShell">
+    <header class="game-header">
+      <a class="home-link" href="../../" aria-label="하차니아 홈으로 돌아가기">HACHANIA</a>
+      <div class="game-controls">
+        <button
+          type="button"
+          class="sound-toggle"
+          id="soundToggle"
+          aria-pressed="false"
+          aria-label="게임 소리 켜기"
+        >
+          <span class="sound-icon" id="soundIcon" aria-hidden="true">🔇</span>
+          <span id="soundLabel">소리 켜기</span>
+        </button>
+
+        <div class="timer-wrap" aria-label="남은 시간">
+          <span class="timer-label">남은 시간</span>
+          <strong class="timer" id="timer">30.0</strong>
+        </div>
+      </div>
+    </header>
+
+    <section class="play-screen" id="playScreen" aria-labelledby="gameTitle">
+      <div class="ready-card" id="readyCard">
+        <p class="eyebrow">FIRST EXPERIMENT</p>
+        <h1 id="gameTitle">가만히 있으면 이기는 게임</h1>
+        <p>30초 동안, 아무것도 누르지 마세요.</p>
+      </div>
+
+      <div class="arena" id="arena" aria-label="게임 영역">
+        <div class="progress-track" aria-hidden="true">
+          <span class="progress-fill" id="progressFill"></span>
+        </div>
+
+        <div class="temptation-copy" id="temptationCopy" aria-live="polite"></div>
+        <div class="floating-layer" id="floatingLayer" aria-hidden="true"></div>
+        <div class="button-layer" id="buttonLayer"></div>
+        <div class="constellation" id="constellation" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section class="result-screen" id="resultScreen" hidden aria-live="polite">
+      <div class="result-card" id="resultCard">
+        <p class="result-kicker">HACHANIA · STAY STILL</p>
+        <h2 id="resultTitle">축하합니다.</h2>
+        <p class="result-message" id="resultMessage"></p>
+
+        <dl class="result-stats">
+          <div><dt>가만히 있기</dt><dd>30.0초</dd></div>
+          <div><dt>참견 횟수</dt><dd id="clickCountResult">0회</dd></div>
+          <div><dt>첫 참견 시점</dt><dd id="firstClickResult">없음</dd></div>
+          <div><dt>무시한 알림</dt><dd id="ignoredResult">99+</dd></div>
+          <div><dt>오늘의 참견지수</dt><dd id="interferenceResult">0%</dd></div>
+        </dl>
+      </div>
+
+      <div class="result-actions">
+        <button type="button" class="result-button primary" id="restartButton">다시 하기</button>
+        <button type="button" class="result-button" id="saveButton">결과 저장하기</button>
+        <a class="result-home" href="../../">홈으로</a>
+      </div>
+
+      <p class="save-status" id="saveStatus" role="status"></p>
+    </section>
+  </main>
+</body>
+</html>
