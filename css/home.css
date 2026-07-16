@@ -897,3 +897,313 @@ h1 {
     width: 96px !important;
   }
 }
+
+
+/* v21: two-experiment home */
+:root {
+  --content-width: 1040px;
+}
+
+.home-page {
+  width: min(100%, var(--content-width));
+}
+
+.home-main-games {
+  display: block;
+  padding: clamp(34px, 6vh, 66px) 0 clamp(34px, 6vh, 62px);
+}
+
+.game-lab {
+  width: 100%;
+  text-align: center;
+}
+
+.game-selection-label {
+  margin: 0 0 12px;
+  color: rgba(248, 245, 239, 0.46);
+  font-size: clamp(0.64rem, 1.8vw, 0.72rem);
+  font-weight: 760;
+  letter-spacing: 0.23em;
+}
+
+.game-lab h1 {
+  margin: 0;
+  font-size: clamp(2rem, 6.2vw, 3.9rem);
+  line-height: 1.1;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+}
+
+.game-selection-copy {
+  margin: 14px 0 0;
+  color: rgba(248, 245, 239, 0.62);
+  font-size: clamp(0.9rem, 2.8vw, 1.02rem);
+}
+
+.game-grid {
+  width: 100%;
+  margin-top: clamp(28px, 5vw, 44px);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(14px, 2.6vw, 24px);
+  text-align: left;
+}
+
+.game-card {
+  position: relative;
+  min-height: 390px;
+  padding: clamp(22px, 3.8vw, 34px);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(248, 245, 239, 0.14);
+  border-radius: 30px;
+  background:
+    radial-gradient(circle at 82% 12%, rgba(92, 121, 196, 0.16), transparent 32%),
+    rgba(8, 16, 34, 0.48);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.15);
+  isolation: isolate;
+}
+
+.game-card::after {
+  content: "";
+  position: absolute;
+  inset: auto -80px -110px auto;
+  width: 230px;
+  height: 230px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(93, 120, 194, 0.12), transparent 68%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.game-card-new {
+  border-color: rgba(235, 199, 103, 0.32);
+  background:
+    radial-gradient(circle at 82% 12%, rgba(235, 199, 103, 0.12), transparent 31%),
+    radial-gradient(circle at 14% 82%, rgba(79, 109, 187, 0.12), transparent 36%),
+    rgba(8, 16, 34, 0.56);
+}
+
+.game-card-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  color: rgba(248, 245, 239, 0.42);
+  font-size: 0.64rem;
+  font-weight: 760;
+  letter-spacing: 0.16em;
+}
+
+.game-state {
+  text-align: right;
+}
+
+.game-state strong {
+  margin-right: 6px;
+  padding: 3px 6px;
+  border: 1px solid rgba(235, 199, 103, 0.44);
+  border-radius: 999px;
+  color: #f4d98f;
+  font-size: 0.56rem;
+  letter-spacing: 0.12em;
+}
+
+.game-card-symbol {
+  width: 50px;
+  height: 50px;
+  margin-top: clamp(32px, 5vw, 48px);
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(248, 245, 239, 0.16);
+  border-radius: 17px;
+  color: rgba(248, 245, 239, 0.74);
+  font-family: Georgia, serif;
+  font-size: 1.3rem;
+  background: rgba(248, 245, 239, 0.04);
+}
+
+.game-card-new .game-card-symbol {
+  border-color: rgba(235, 199, 103, 0.34);
+  color: #f4d98f;
+}
+
+.game-card h2 {
+  margin: 19px 0 0;
+  font-size: clamp(1.72rem, 4vw, 2.5rem);
+  line-height: 1.08;
+  letter-spacing: -0.052em;
+}
+
+.game-card-hook {
+  min-height: 3em;
+  margin: 14px 0 0;
+  color: rgba(248, 245, 239, 0.76);
+  font-size: clamp(0.9rem, 2.4vw, 1rem);
+  line-height: 1.5;
+  letter-spacing: -0.022em;
+}
+
+.game-card-meta {
+  margin: 12px 0 0;
+  color: rgba(248, 245, 239, 0.42);
+  font-size: 0.73rem;
+}
+
+.game-card-button {
+  width: fit-content;
+  min-height: 48px;
+  margin-top: auto;
+  padding: 13px 19px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(248, 245, 239, 0.28);
+  border-radius: 999px;
+  background: rgba(248, 245, 239, 0.06);
+  color: rgba(248, 245, 239, 0.9);
+  font-size: 0.84rem;
+  font-weight: 760;
+  text-decoration: none;
+  transition: transform 170ms ease, background 170ms ease, border-color 170ms ease;
+}
+
+.game-card-new .game-card-button {
+  border-color: rgba(235, 199, 103, 0.54);
+  background: rgba(235, 199, 103, 0.1);
+  color: #f6df9b;
+}
+
+.game-card-button:hover,
+.game-card-button:focus-visible {
+  transform: translateY(-2px);
+  border-color: rgba(248, 245, 239, 0.72);
+  background: rgba(248, 245, 239, 0.12);
+}
+
+.game-card-button:focus-visible {
+  outline: 3px solid rgba(235, 199, 103, 0.38);
+  outline-offset: 4px;
+}
+
+.next-game-status {
+  padding-bottom: 4px;
+}
+
+@media (max-width: 720px) {
+  :root {
+    --content-width: 620px;
+  }
+
+  .home-main-games {
+    padding-top: 34px;
+  }
+
+  .game-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .game-card {
+    min-height: 330px;
+    border-radius: 25px;
+  }
+
+  .game-card-symbol {
+    margin-top: 30px;
+  }
+}
+
+@media (max-width: 460px) {
+  .game-lab h1 {
+    font-size: clamp(1.9rem, 9.4vw, 2.55rem);
+  }
+
+  .game-selection-copy {
+    font-size: 0.87rem;
+  }
+
+  .game-card {
+    min-height: 315px;
+    padding: 21px 20px;
+  }
+
+  .game-card h2 {
+    font-size: 1.9rem;
+  }
+
+  .game-card-hook {
+    min-height: auto;
+  }
+}
+
+
+/* v23: clearer spacing between experiment symbol and title */
+.game-card h2 {
+  margin-top: 30px;
+}
+
+@media (max-width: 720px) {
+  .game-card h2 {
+    margin-top: 27px;
+  }
+}
+
+@media (max-width: 460px) {
+  .game-card h2 {
+    margin-top: 25px;
+  }
+}
+
+/* v25: visibly lower and separate the experiment buttons */
+.game-card {
+  min-height: 430px;
+  padding-bottom: clamp(24px, 2.6vw, 32px);
+}
+
+.game-card-footer {
+  margin-top: auto;
+  padding-top: clamp(34px, 4vw, 52px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.game-card-footer .game-card-meta {
+  margin: 0;
+}
+
+.game-card-footer .game-card-button {
+  margin: 20px 0 0;
+}
+
+@media (max-width: 720px) {
+  .game-card {
+    min-height: 380px;
+    padding-bottom: 24px;
+  }
+
+  .game-card-footer {
+    padding-top: 30px;
+  }
+
+  .game-card-footer .game-card-button {
+    margin-top: 18px;
+  }
+}
+
+@media (max-width: 460px) {
+  .game-card {
+    min-height: 355px;
+    padding-bottom: 22px;
+  }
+
+  .game-card-footer {
+    padding-top: 26px;
+  }
+
+  .game-card-footer .game-card-button {
+    margin-top: 17px;
+  }
+}

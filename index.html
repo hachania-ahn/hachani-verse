@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#152242" />
   <meta
     name="description"
-    content="HACHANIA, 이상하고 짧은 웹게임 연구소. 가만히 있으면 이기는 게임."
+    content="HACHANIA, 이상하고 짧은 웹게임 연구소. 가만히 있기와 공부하는 척하기를 실험합니다."
   />
   <title>HACHANIA | 이상하고 짧은 웹게임 연구소</title>
 
@@ -44,33 +44,69 @@
       </a>
     </header>
 
-    <main class="home-main">
-      <section class="featured-game" aria-labelledby="game-title">
+    <main class="home-main home-main-games">
+      <section class="game-lab" aria-labelledby="lab-title">
         <div class="quiet-constellation" aria-hidden="true">
           <span>·</span>
           <span>✦</span>
           <span>·</span>
         </div>
 
-        <p class="game-label">FIRST EXPERIMENT</p>
+        <p class="game-selection-label">AVAILABLE EXPERIMENTS</p>
+        <h1 id="lab-title">오늘은 어떤 실험을 할까요?</h1>
+        <p class="game-selection-copy">짧게 놀고, 이상한 결과를 가져가세요.</p>
 
-        <h1 id="game-title">
-          가만히 있으면<br class="mobile-break" />
-          이기는 게임
-        </h1>
+        <div class="game-grid">
+          <article class="game-card game-card-first">
+            <div class="game-card-topline">
+              <span class="game-number">01</span>
+              <span class="game-state">FIRST EXPERIMENT</span>
+            </div>
 
-        <p class="game-hook">누르지 마세요. 정말로.</p>
+            <div class="game-card-symbol" aria-hidden="true">◎</div>
+            <h2>가만히 있으면<br />이기는 게임</h2>
+            <p class="game-card-hook">누르지 마세요. 정말로.</p>
+            <div class="game-card-footer">
 
-        <a
-          class="start-button"
-          href="./games/stay-still/"
-          aria-label="가만히 있으면 이기는 게임 시작"
-        >
-          <span>게임 시작</span>
-          <span class="button-whisper" aria-hidden="true">정말?</span>
-        </a>
+              <p class="game-card-meta">약 30초 · 충동 억제 실험</p>
 
-        <p class="game-meta">약 30초 · 설치 없음 · 모바일 가능</p>
+              <a class="game-card-button"
+              href="./games/stay-still/"
+              aria-label="가만히 있으면 이기는 게임 시작"
+            >
+
+                실험 시작
+
+              </a>
+
+            </div>
+          </article>
+
+          <article class="game-card game-card-new">
+            <div class="game-card-topline">
+              <span class="game-number">02</span>
+              <span class="game-state"><strong>NEW</strong> SECOND EXPERIMENT</span>
+            </div>
+
+            <div class="game-card-symbol" aria-hidden="true">⌨</div>
+            <h2>공부하는 척<br />게임</h2>
+            <p class="game-card-hook">엄마가 오면 갑자기 집중력이 상승한다.</p>
+            <div class="game-card-footer">
+
+              <p class="game-card-meta">약 20초 · 순간 집중력 실험</p>
+
+              <a class="game-card-button"
+              href="./games/study-pretend/"
+              aria-label="공부하는 척 게임 시작"
+            >
+
+                실험 시작
+
+              </a>
+
+            </div>
+          </article>
+        </div>
       </section>
     </main>
 
@@ -92,11 +128,11 @@
       </div>
 
       <p class="status-title">
-        왕관고양이가 다음 게임을 검토 중<span class="loading-dots" aria-hidden="true"></span>
+        왕관고양이가 세 번째 게임을 검토 중<span class="loading-dots" aria-hidden="true"></span>
       </p>
 
       <p class="status-subtitle">
-        다음 게임은 아직 우주 어딘가에 있습니다.
+        다음 실험은 아직 우주 어딘가에 있습니다.
       </p>
     </footer>
 
@@ -125,7 +161,6 @@
         />
       </button>
     </aside>
-
   </div>
 </body>
 </html>

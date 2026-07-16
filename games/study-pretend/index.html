@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#07101f" />
+  <meta
+    name="description"
+    content="엄마가 오기 전에 공부 화면으로 바꾸는 HACHANIA의 짧은 웹게임"
+  />
+  <title>공부하는 척 게임 | HACHANIA</title>
+  <link rel="stylesheet" href="./style.css" />
+  <script src="./game.js" defer></script>
+</head>
+<body>
+  <div class="space" aria-hidden="true">
+    <span class="nebula nebula-a"></span>
+    <span class="nebula nebula-b"></span>
+    <span class="star s1"></span><span class="star s2"></span><span class="star s3"></span>
+    <span class="star s4"></span><span class="star s5"></span><span class="star s6"></span>
+    <span class="star s7"></span><span class="star s8"></span><span class="star s9"></span>
+    <span class="star s10"></span><span class="star s11"></span><span class="star s12"></span>
+  </div>
+
+  <main class="game-shell" id="gameShell">
+    <header class="game-header">
+      <a class="home-link" href="../../" aria-label="하차니아 홈으로 돌아가기">HACHANIA</a>
+
+      <div class="game-controls">
+        <button
+          type="button"
+          class="sound-toggle"
+          id="soundToggle"
+          aria-pressed="false"
+          aria-label="게임 소리 켜기"
+        >
+          <span class="sound-icon" id="soundIcon" aria-hidden="true">🔇</span>
+          <span id="soundLabel">소리 켜기</span>
+        </button>
+
+        <div class="timer-wrap" aria-label="관찰 시간">
+          <span class="timer-label">관찰</span>
+          <strong class="timer" id="timer">0.0</strong>
+        </div>
+      </div>
+    </header>
+
+    <section class="game-screen" id="gameScreen" aria-labelledby="gameTitle">
+      <div class="game-arena" id="gameArena">
+        <section class="ready-screen" id="readyScreen">
+          <p class="eyebrow">SECOND EXPERIMENT</p>
+          <h1 id="gameTitle">공부하는 척 게임</h1>
+          <p class="ready-hook">엄마가 오면 갑자기 집중력이 상승한다.</p>
+
+          <div class="experiment-note">
+            <div>
+              <span>가설</span>
+              <strong>손가락은 말을 듣지 않는다.</strong>
+            </div>
+            <div>
+              <span>방법</span>
+              <strong>엄마가 오기 전에 공부 화면으로 바꾼다.</strong>
+            </div>
+          </div>
+
+          <p class="control-note">ESC · Space 두 번 · 빈 화면 두 번 탭</p>
+          <button type="button" class="start-button" id="startButton">딴짓 시작</button>
+        </section>
+
+        <section class="play-layer" id="playLayer" hidden>
+          <div class="planner-head">
+            <div>
+              <p>오늘의 공부 계획</p>
+              <strong id="planTitle">계획표를 완벽하게 꾸미는 중</strong>
+            </div>
+            <span class="fake-progress" id="fakeProgress">진도 0%</span>
+          </div>
+
+          <div class="distraction-board" id="distractionBoard">
+            <button type="button" class="distraction-card card-a" data-kind="color">
+              <span class="card-icon" aria-hidden="true">▧</span>
+              <strong>형광펜 색 바꾸기</strong>
+              <small>색이 정해져야 공부가 시작됨</small>
+            </button>
+
+            <button type="button" class="distraction-card card-b" data-kind="desk">
+              <span class="card-icon" aria-hidden="true">⌁</span>
+              <strong>책상 다시 정리하기</strong>
+              <small>방금 했지만 각도가 마음에 안 듦</small>
+            </button>
+
+            <button type="button" class="distraction-card card-c" data-kind="plan">
+              <span class="card-icon" aria-hidden="true">✓</span>
+              <strong>계획 한 줄 더 쓰기</strong>
+              <small>계획을 세우느라 계획이 밀림</small>
+            </button>
+
+            <button type="button" class="distraction-card card-d" data-kind="snack">
+              <span class="card-icon" aria-hidden="true">◌</span>
+              <strong>간식 위치 최적화</strong>
+              <small>집중력은 당과 가까운 곳에서 시작됨</small>
+            </button>
+          </div>
+
+          <p class="play-caption" id="playCaption" aria-live="polite">공부 계획표의 색을 고르는 것도 공부인가?</p>
+
+          <button type="button" class="focus-button" id="focusButton">
+            <span aria-hidden="true">⌨</span>
+            공부하는 척
+          </button>
+          <p class="shortcut-hint">ESC · Space×2 · 빈 화면×2</p>
+        </section>
+
+        <section class="warning-layer" id="warningLayer" hidden aria-live="assertive">
+          <div class="warning-radar" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <p>엄마 접근 감지</p>
+          <strong id="warningCountdown">3.0</strong>
+          <small>공부 화면으로 전환하세요</small>
+        </section>
+
+        <section class="study-layer" id="studyLayer" hidden>
+          <article class="research-paper" aria-label="HACHANIA 인지과학 연구 기록">
+            <div class="paper-head">
+              <span>HACHANIA COGNITIVE LAB</span>
+              <span>OBSERVATION 02</span>
+            </div>
+
+            <h2>외부 감시 자극과<br />순간 집중력의 관계</h2>
+
+            <dl class="research-list">
+              <div>
+                <dt>연구 주제</dt>
+                <dd>엄마 접근이 순간 집중력에 미치는 영향</dd>
+              </div>
+              <div>
+                <dt>가설</dt>
+                <dd>손가락은 말을 듣지 않는다.</dd>
+              </div>
+              <div>
+                <dt>실험 조건</dt>
+                <dd>엄마가 방문자의 화면에 접근한다.</dd>
+              </div>
+              <div class="research-result" id="researchResult">
+                <dt>실험 결과</dt>
+                <dd>엄마가 오면 갑자기 집중력이 상승한다.</dd>
+              </div>
+            </dl>
+
+            <div class="paper-footer">
+              <span>집중 상태: <strong id="studyStatus">급상승 중</strong></span>
+              <span class="leak-badge" id="leakBadge" hidden>미확인 99+</span>
+            </div>
+          </article>
+        </section>
+
+        <div class="false-alarm" id="falseAlarm" hidden role="status">
+          <strong>엄마는 아직 안 왔습니다.</strong>
+          <span>학구열이 너무 일찍 발생했습니다.</span>
+        </div>
+
+        <aside class="mom-scene" id="momScene" hidden aria-live="assertive">
+          <div class="mom-bubble" id="momLine">흠…</div>
+          <img
+            src="./assets/mom-patrol.png"
+            alt="팔짱을 끼고 화면을 살피는 엄갱딸기 엄마"
+            class="mom-image"
+          />
+        </aside>
+      </div>
+    </section>
+
+    <section class="result-screen" id="resultScreen" hidden aria-live="polite">
+      <div class="result-card" id="resultCard">
+        <p class="result-kicker">HACHANIA · STUDY PRETEND</p>
+        <h2 id="resultTitle">급성 학구열 발생.</h2>
+        <p class="result-message" id="resultMessage"></p>
+
+        <div class="result-hypothesis">
+          <span>가설</span>
+          <strong>손가락은 말을 듣지 않는다.</strong>
+        </div>
+
+        <dl class="result-stats">
+          <div><dt>전환 속도</dt><dd id="reactionResult">0.0초</dd></div>
+          <div><dt>딴짓 횟수</dt><dd id="distractionResult">0회</dd></div>
+          <div><dt>헛공부 횟수</dt><dd id="falseAlarmResult">0회</dd></div>
+          <div><dt>순간 집중력</dt><dd id="focusResult">0%</dd></div>
+        </dl>
+
+        <p class="result-conclusion">실험 결과 · 엄마가 오면 갑자기 집중력이 상승한다.</p>
+      </div>
+
+      <div class="result-actions">
+        <button type="button" class="result-button primary" id="restartButton">다시 하기</button>
+        <button type="button" class="result-button" id="saveButton">결과 저장하기</button>
+        <a class="result-home" href="../../">홈으로</a>
+      </div>
+
+      <p class="save-status" id="saveStatus" role="status"></p>
+    </section>
+  </main>
+</body>
+</html>
